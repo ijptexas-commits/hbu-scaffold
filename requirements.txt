@@ -1,0 +1,4 @@
+# No dependencies required.
+# hbu_scaffold.py uses only the Python standard library (argparse, json, sys,
+# urllib, datetime) and runs on a clean Python 3.9+ install. There is nothing
+# to pip install.
