@@ -44,6 +44,38 @@ python hbu_scaffold.py "123 Main St, Canton, TX 75103" --out worksheet.md --json
 
 Progress messages go to stderr, so piping stdout to a `.md` file yields clean Markdown.
 
+### Example run
+
+```console
+$ python hbu_scaffold.py "123 Main St, Canton, TX 75103"
+Geocoding: 123 Main St, Canton, TX 75103
+Querying FEMA flood zone...
+# Highest-and-Best-Use Worksheet
+
+**Subject (matched):** 123 N MAIN ST, CANTON, TX, 75103
+**Effective date:** 2027-01-01
+**Report type:** uad36
+
+> **Draft — not verified.** Every entry below is an unverified draft assembled from public data for the signing appraiser, who must verify all facts and complete all judgment fields before use.
+
+> ⚠️ **Non-disclosure state (TX).** Sale prices may not be publicly available. ...
+
+## Retrieved facts
+
+| Fact | Value | Source |
+| --- | --- | --- |
+| Matched address | 123 N MAIN ST, CANTON, TX, 75103 | U.S. Census Geocoder |
+| Coordinates (lat, long) | 32.556559, -95.862026 | U.S. Census Geocoder |
+| State | TX | U.S. Census Geocoder |
+| County | Van Zandt County (FIPS 48467) | U.S. Census Geocoder |
+| FEMA flood zone | X (AREA OF MINIMAL FLOOD HAZARD) | FEMA National Flood Hazard Layer |
+
+... (four tests, conclusion, verification checklist, and footer follow)
+```
+
+The first two lines go to stderr; the worksheet itself goes to stdout. See
+[`hbu_scaffold.md`](hbu_scaffold.md) for the full output of this and three other cases.
+
 ## Data sources
 
 1. **U.S. Census Geocoder** (`onelineaddress`, public/keyless) — matched address, lat/long,
