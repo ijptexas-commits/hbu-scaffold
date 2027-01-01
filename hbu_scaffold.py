@@ -103,6 +103,30 @@ def flood_zone(lat, lon):
         return MISSING
 
 
+def _four_tests(flood, nd_note):
+    """The four HBU tests as one block. nd_note goes under tests 3 and 4."""
+    return f"""### 1. Legally permissible
+*What zoning, deed restrictions, or land-use rules control the site?*
+
+- Zoning / permitted uses / restrictions: _____________________ (appraiser to verify)
+
+### 2. Physically possible
+*What do the site's size, shape, access, and hazards allow?*
+
+- FEMA flood zone (pre-filled): **{flood}**
+- Size / shape / access / utilities: _____________________ (appraiser to verify)
+
+### 3. Financially feasible
+*Of the legal and physical uses, which produce a positive return?*
+
+{nd_note}- Supported conclusion: _____________________ (appraiser to supply sales/market evidence)
+
+### 4. Maximally productive
+*Of the feasible uses, which yields the highest value?*
+
+{nd_note}- Conclusion: _____________________ (appraiser to complete)"""
+
+
 def build_worksheet(facts, flood, effective_date, report_type, non_disclosure):
     coords = MISSING
     if facts["lat"] is not None and facts["lon"] is not None:
@@ -121,6 +145,20 @@ def build_worksheet(facts, flood, effective_date, report_type, non_disclosure):
             "file sales are added.\n")
         nd_note = (f"- ⚠️ Cannot be completed from public data in {facts['state']} "
                    "(non-disclosure state). Add MLS or file sales.\n")
+
+    if report_type == "narrative":
+        # A narrative HBU analyzes the site as if vacant, then as improved.
+        tests_section = (
+            "## Highest and best use — as if vacant\n\n"
+            + _four_tests(flood, nd_note)
+            + "\n\n- Ideal use / likely buyer or user: _____________________"
+            + "\n\n## Highest and best use — as improved\n\n"
+            + _four_tests(flood, nd_note)
+            + "\n\n- Recommended action (keep, renovate, convert, demolish, or hold): "
+            "_____________________ (appraiser to complete, with the calculation shown)"
+        )
+    else:
+        tests_section = "## Four tests of highest and best use\n\n" + _four_tests(flood, nd_note)
 
     return f"""# Highest-and-Best-Use Worksheet
 
@@ -142,28 +180,7 @@ judgment fields before use.
 | County | {county} | U.S. Census Geocoder |
 | FEMA flood zone | {flood} | FEMA National Flood Hazard Layer |
 
-## Four tests of highest and best use
-
-### 1. Legally permissible
-*What zoning, deed restrictions, or land-use rules control the site?*
-
-- Zoning / permitted uses / restrictions: _____________________ (appraiser to verify)
-
-### 2. Physically possible
-*What do the site's size, shape, access, and hazards allow?*
-
-- FEMA flood zone (pre-filled): **{flood}**
-- Size / shape / access / utilities: _____________________ (appraiser to verify)
-
-### 3. Financially feasible
-*Of the legal and physical uses, which produce a positive return?*
-
-{nd_note}- Supported conclusion: _____________________ (appraiser to supply sales/market evidence)
-
-### 4. Maximally productive
-*Of the feasible uses, which yields the highest value?*
-
-{nd_note}- Conclusion: _____________________ (appraiser to complete)
+{tests_section}
 
 ## Conclusion — highest and best use
 

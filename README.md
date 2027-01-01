@@ -74,7 +74,32 @@ Querying FEMA flood zone...
 ```
 
 The first two lines go to stderr; the worksheet itself goes to stdout. See
-[`hbu_scaffold.md`](hbu_scaffold.md) for the full output of this and three other cases.
+[`hbu_scaffold.md`](hbu_scaffold.md) for the full output of this and other cases.
+
+The `--report-type` flag changes the worksheet body. `uad36` (the default) gives a
+single four-test block. `narrative` analyzes the site **as if vacant** and then **as
+improved**, running all four tests under each:
+
+```console
+$ python hbu_scaffold.py "123 Main St, Canton, TX 75103" --report-type narrative
+...
+## Highest and best use — as if vacant
+
+### 1. Legally permissible
+...
+### 4. Maximally productive
+...
+- Ideal use / likely buyer or user: _____________________
+
+## Highest and best use — as improved
+
+### 1. Legally permissible
+...
+- Recommended action (keep, renovate, convert, demolish, or hold): _____________________ (appraiser to complete, with the calculation shown)
+```
+
+The FEMA flood zone is pre-filled in the physical-possibility test of both sections, and
+in a non-disclosure state the feasibility tests carry the same flag in both sections.
 
 ## Data sources
 
