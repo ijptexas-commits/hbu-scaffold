@@ -101,6 +101,10 @@ $ python hbu_scaffold.py "123 Main St, Canton, TX 75103" --report-type narrative
 The FEMA flood zone is pre-filled in the physical-possibility test of both sections, and
 in a non-disclosure state the feasibility tests carry the same flag in both sections.
 
+Rendered, a narrative worksheet looks like this:
+
+![Narrative report rendered as Markdown, showing the "as if vacant" and "as improved" sections](docs/narrative-example.png)
+
 ## Data sources
 
 1. **U.S. Census Geocoder** (`onelineaddress`, public/keyless) — matched address, lat/long,
