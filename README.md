@@ -64,3 +64,7 @@ See [`hbu_scaffold.md`](hbu_scaffold.md) for worked examples: a Texas address (n
 flag), a Washington, DC address (no flag), a failed-lookup run (all fields show
 `NOT RETRIEVED`), and an address outside any mapped FEMA flood zone — each with both the
 Markdown worksheet and the matching `--json` output.
+
+## License
+
+[MIT](LICENSE).
